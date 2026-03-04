@@ -1,0 +1,31 @@
+{
+  "scraper": {
+    "max_depth": 2,
+    "max_pages": 100,
+    "threads": 10
+  },
+  "sql_injection": {
+    "threads": 3,
+    "timeout": 5
+  },
+  "xss": {
+    "threads": 5,
+    "timeout": 5
+  },
+  "endpoints": {
+    "threads": 10,
+    "timeout": 8
+  },
+  "dirb": {
+    "threads": 10,
+    "timeout": 5
+  },
+  "subdomain": {
+    "threads": 30,
+    "timeout": 3
+  },
+  "screenshots": {
+    "headless": true,
+    "wait_time": 2
+  }
+}

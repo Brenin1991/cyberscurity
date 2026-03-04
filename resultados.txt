@@ -1,0 +1,20 @@
+Resultados do scan em https://jogao.bet.br
+================================================================================
+
+[200] https://jogao.bet.br/ar (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/de (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/en (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/es (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/fr (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/games (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/hi (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/index.html (8512 bytes) - SUCCESS
+[200] https://jogao.bet.br/it (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/ja (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/promotions (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/register (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/robots.txt (957 bytes) - SUCCESS
+[200] https://jogao.bet.br/ru (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/sitemap.xml (136608 bytes) - SUCCESS
+[200] https://jogao.bet.br/sports (8531 bytes) - SUCCESS
+[200] https://jogao.bet.br/zh (8531 bytes) - SUCCESS

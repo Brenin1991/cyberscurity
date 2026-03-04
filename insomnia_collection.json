@@ -1,0 +1,444 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2024-01-01T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "req_api_base",
+      "parentId": "fld_api",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/api/",
+      "name": "API Base",
+      "description": "Testa endpoint base da API",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067200000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_api_originals",
+      "parentId": "fld_api",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/api/singleplayer-originals/originals",
+      "name": "API Originals",
+      "description": "Testa endpoint de originals",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067201000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_users_me",
+      "parentId": "fld_users",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/users/me",
+      "name": "Users Me (Sem Auth)",
+      "description": "Testa endpoint /users/me sem autenticação",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067202000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_users_me_token1",
+      "parentId": "fld_users",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/users/me",
+      "name": "Users Me - Token 1 (ATIVO)",
+      "description": "Testa com token encontrado: 33363295-f3f3-49aa-8d76-4308c16fd492",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer 33363295-f3f3-49aa-8d76-4308c16fd492"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067203000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_users_me_token2",
+      "parentId": "fld_users",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/users/me",
+      "name": "Users Me - Token 2 (ATIVO)",
+      "description": "Testa com token encontrado: 277fae81-c12a-4d80-9ff1-2b091774f582",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer 277fae81-c12a-4d80-9ff1-2b091774f582"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067204000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_auth_refresh",
+      "parentId": "fld_auth",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/auth/refresh_token",
+      "name": "Auth Refresh Token",
+      "description": "Testa endpoint de refresh token",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067205000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_account",
+      "parentId": "fld_account",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/account",
+      "name": "Account",
+      "description": "Testa endpoint de conta",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067206000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_account_transactions",
+      "parentId": "fld_account",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/account/transactions",
+      "name": "Account Transactions",
+      "description": "Testa endpoint de transações",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067207000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_users_bank",
+      "parentId": "fld_users",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/users/bank-accounts",
+      "name": "Bank Accounts - Sem Auth",
+      "description": "🔴 CRÍTICO: Testa endpoint de contas bancárias sem autenticação",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067208000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_users_bank_token1",
+      "parentId": "fld_users",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/users/bank-accounts",
+      "name": "Bank Accounts - Token 1 (CRÍTICO)",
+      "description": "🔴 Testa com token ativo: 33363295-f3f3-49aa-8d76-4308c16fd492",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer 33363295-f3f3-49aa-8d76-4308c16fd492"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067208500,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_users_bank_params",
+      "parentId": "fld_users",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/users/bank-accounts",
+      "name": "Bank Accounts - Com Parâmetros",
+      "description": "Testa com parâmetros: ?sorted=true&userData=true",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "sorted",
+          "value": "true",
+          "description": "Ordenar resultados",
+          "disabled": false
+        },
+        {
+          "name": "userData",
+          "value": "true",
+          "description": "Incluir dados do usuário",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer 33363295-f3f3-49aa-8d76-4308c16fd492"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067209000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_api_with_key",
+      "parentId": "fld_api",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "url": "https://jonbet.bet.br/api/",
+      "name": "API com API Key",
+      "description": "Testa API com a chave encontrada: c9c53a1635a39074fe8c68b0316ea0c7",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "api_key",
+          "value": "c9c53a1635a39074fe8c68b0316ea0c7",
+          "description": "API Key encontrada no código",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+        {
+          "name": "X-API-Key",
+          "value": "c9c53a1635a39074fe8c68b0316ea0c7",
+          "description": "Tente também no header"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1704067209000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_api",
+      "parentId": "wrk_jonbet",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "API Endpoints",
+      "description": "Endpoints de API encontrados",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1704067200000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_auth",
+      "parentId": "wrk_jonbet",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "Authentication",
+      "description": "Endpoints de autenticação",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1704067201000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_account",
+      "parentId": "wrk_jonbet",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "Account",
+      "description": "Endpoints relacionados a conta",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1704067202000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_users",
+      "parentId": "wrk_jonbet",
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "Users",
+      "description": "Endpoints de usuários",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1704067203000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "wrk_jonbet",
+      "parentId": null,
+      "modified": 1704067200000,
+      "created": 1704067200000,
+      "name": "Jonbet Security Tests",
+      "description": "Coleção de testes de segurança para jonbet.bet.br",
+      "scope": null,
+      "_type": "workspace"
+    }
+  ]
+}
+

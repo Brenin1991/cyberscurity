@@ -1,0 +1,20 @@
+======================================================================
+RELATÓRIO DE SEGURANÇA
+======================================================================
+
+Alvo: https://viverdeia.ai
+Data: 2025-12-01T20:50:30.114477
+
+Total de vulnerabilidades: 1
+Críticas: 0
+Altas: 0
+Médias: 0
+Baixas: 1
+
+VULNERABILIDADES ENCONTRADAS:
+----------------------------------------------------------------------
+
+1. Missing Security Headers (LOW)
+   Descrição: Faltam headers de segurança importantes
+   Evidência: Headers ausentes: X-Frame-Options, X-XSS-Protection, Content-Security-Policy
+   Payload: Response headers analysis

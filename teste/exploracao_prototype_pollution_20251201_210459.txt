@@ -1,0 +1,24 @@
+================================================================================
+RELATÓRIO DE EXPLORAÇÃO - PROTOTYPE POLLUTION
+================================================================================
+
+Data: 2025-12-01T21:04:31.406854
+
+Explorações realizadas: 1
+Dados extraídos: 4
+Acessos obtidos: 4
+
+DADOS EXTRAÍDOS:
+--------------------------------------------------------------------------------
+
+Endpoint: /rest/v1/cases
+Total: 6
+
+Endpoint: /rest/v1/leads
+Total: 0
+
+Endpoint: /rest/v1/newsletter_subscribers
+Total: 0
+
+Endpoint: /rest/v1/analytics_events
+Total: 0

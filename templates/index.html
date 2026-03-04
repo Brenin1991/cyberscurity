@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Hub - Análise de Vulnerabilidades</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .warning {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .scan-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="url"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="url"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .scan-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .scan-type {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .scan-type:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+
+        .scan-type input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .results-panel.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .status.running {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status.completed {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .status.error {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .result-card .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .result-card .stat:last-child {
+            border-bottom: none;
+        }
+
+        .vulnerability-item {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .vulnerability-item.critical {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .vulnerability-item.high {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .vulnerability-item.medium {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 Cybersecurity Hub</h1>
+            <p>Hub Centralizado de Análise de Vulnerabilidades e Segurança Web</p>
+        </div>
+
+        <div class="warning">
+            ⚠️ AVISO: Use apenas em sistemas que você tem AUTORIZAÇÃO para testar!
+        </div>
+
+        <div class="scan-panel">
+            <h2>Iniciar Análise</h2>
+            <form id="scanForm">
+                <div class="form-group">
+                    <label for="url">URL do Site:</label>
+                    <input type="url" id="url" name="url" placeholder="https://example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Análise:</label>
+                    <div class="scan-types">
+                        <div class="scan-type">
+                            <input type="radio" id="full" name="scanType" value="full" checked>
+                            <label for="full">Análise Completa</label>
+                        </div>
+                        <div class="scan-type">
+                            <input type="radio" id="scraper" name="scanType" value="scraper">
+                            <label for="scraper">Web Scraping</label>
+                        </div>
+                        <div class="scan-type">
+                            <input type="radio" id="sql" name="scanType" value="sql">
+                            <label for="sql">SQL Injection</label>
+                        </div>
+                        <div class="scan-type">
+                            <input type="radio" id="endpoints" name="scanType" value="endpoints">
+                            <label for="endpoints">Teste de Endpoints</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="scanBtn">
+                    🚀 Iniciar Análise
+                </button>
+            </form>
+        </div>
+
+        <div class="results-panel" id="resultsPanel">
+            <h2>Resultados da Análise</h2>
+            
+            <div class="status running" id="statusDiv">
+                <span class="loading"></span>
+                <span id="statusText">Iniciando análise...</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('summary')">Resumo</button>
+                <button class="tab" onclick="showTab('vulnerabilities')">Vulnerabilidades</button>
+                <button class="tab" onclick="showTab('details')">Detalhes</button>
+            </div>
+
+            <div id="summaryTab" class="tab-content active">
+                <div class="results-grid" id="summaryGrid"></div>
+            </div>
+
+            <div id="vulnerabilitiesTab" class="tab-content">
+                <div id="vulnerabilitiesList"></div>
+            </div>
+
+            <div id="detailsTab" class="tab-content">
+                <div id="detailsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTaskId = null;
+        let statusInterval = null;
+
+        document.getElementById('scanForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const url = document.getElementById('url').value;
+            const scanType = document.querySelector('input[name="scanType"]:checked').value;
+            const scanBtn = document.getElementById('scanBtn');
+            
+            scanBtn.disabled = true;
+            scanBtn.textContent = '⏳ Iniciando...';
+            
+            try {
+                const response = await fetch('/api/scan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url, type: scanType })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentTaskId = data.task_id;
+                    document.getElementById('resultsPanel').classList.add('active');
+                    startStatusPolling();
+                } else {
+                    alert('Erro: ' + (data.error || 'Erro desconhecido'));
+                    scanBtn.disabled = false;
+                    scanBtn.textContent = '🚀 Iniciar Análise';
+                }
+            } catch (error) {
+                alert('Erro ao iniciar análise: ' + error.message);
+                scanBtn.disabled = false;
+                scanBtn.textContent = '🚀 Iniciar Análise';
+            }
+        });
+
+        function startStatusPolling() {
+            if (statusInterval) clearInterval(statusInterval);
+            
+            statusInterval = setInterval(async () => {
+                if (!currentTaskId) return;
+                
+                try {
+                    const response = await fetch(`/api/task/${currentTaskId}`);
+                    const task = await response.json();
+                    
+                    updateStatus(task);
+                    
+                    if (task.status === 'completed' || task.status === 'error') {
+                        clearInterval(statusInterval);
+                        if (task.status === 'completed') {
+                            loadResults();
+                        }
+                    }
+                } catch (error) {
+                    console.error('Erro ao buscar status:', error);
+                }
+            }, 2000);
+        }
+
+        function updateStatus(task) {
+            const statusDiv = document.getElementById('statusDiv');
+            const statusText = document.getElementById('statusText');
+            const progressFill = document.getElementById('progressFill');
+            
+            statusText.textContent = task.message || 'Processando...';
+            progressFill.style.width = task.progress + '%';
+            progressFill.textContent = task.progress + '%';
+            
+            statusDiv.className = 'status ' + task.status;
+            
+            if (task.status === 'completed') {
+                statusText.textContent = '✅ Análise completa!';
+            } else if (task.status === 'error') {
+                statusText.textContent = '❌ Erro: ' + (task.error || 'Erro desconhecido');
+            }
+        }
+
+        async function loadResults() {
+            try {
+                const response = await fetch(`/api/results/${currentTaskId}`);
+                const results = await response.json();
+                
+                displaySummary(results);
+                displayVulnerabilities(results);
+                displayDetails(results);
+            } catch (error) {
+                console.error('Erro ao carregar resultados:', error);
+            }
+        }
+
+        function displaySummary(results) {
+            const grid = document.getElementById('summaryGrid');
+            grid.innerHTML = '';
+            
+            if (results.scraper) {
+                const scraper = results.scraper.summary || {};
+                grid.innerHTML += `
+                    <div class="result-card">
+                        <h3>📊 Web Scraping</h3>
+                        <div class="stat"><span>Páginas visitadas:</span><strong>${scraper.pages_visited || 0}</strong></div>
+                        <div class="stat"><span>Links encontrados:</span><strong>${scraper.links_found || 0}</strong></div>
+                        <div class="stat"><span>Scripts encontrados:</span><strong>${scraper.scripts_found || 0}</strong></div>
+                        <div class="stat"><span>Formulários:</span><strong>${scraper.forms_found || 0}</strong></div>
+                        <div class="stat"><span>Endpoints:</span><strong>${scraper.endpoints_found || 0}</strong></div>
+                        <div class="stat"><span>Secrets encontrados:</span><strong style="color: #dc3545;">${scraper.secrets_found || 0}</strong></div>
+                    </div>
+                `;
+            }
+            
+            if (results.vulnerabilities) {
+                const vuln = results.vulnerabilities;
+                grid.innerHTML += `
+                    <div class="result-card">
+                        <h3>🔴 Vulnerabilidades</h3>
+                        <div class="stat"><span>Total:</span><strong style="color: #dc3545;">${vuln.total || 0}</strong></div>
+                        <div class="stat"><span>Avisos:</span><strong style="color: #ffc107;">${vuln.warnings_count || 0}</strong></div>
+                    </div>
+                `;
+            }
+            
+            if (results.endpoints) {
+                grid.innerHTML += `
+                    <div class="result-card">
+                        <h3>🔗 Endpoints</h3>
+                        <div class="stat"><span>Vulneráveis:</span><strong style="color: #dc3545;">${results.endpoints.vulnerable_count || 0}</strong></div>
+                    </div>
+                `;
+            }
+        }
+
+        function displayVulnerabilities(results) {
+            const list = document.getElementById('vulnerabilitiesList');
+            list.innerHTML = '';
+            
+            if (results.vulnerabilities && results.vulnerabilities.vulnerabilities) {
+                results.vulnerabilities.vulnerabilities.forEach(vuln => {
+                    const severity = vuln.severity.toLowerCase();
+                    list.innerHTML += `
+                        <div class="vulnerability-item ${severity}">
+                            <h4>[${vuln.severity}] ${vuln.category}</h4>
+                            <p>${vuln.description}</p>
+                        </div>
+                    `;
+                });
+            }
+            
+            if (results.vulnerabilities && results.vulnerabilities.warnings) {
+                results.vulnerabilities.warnings.forEach(warning => {
+                    list.innerHTML += `
+                        <div class="vulnerability-item medium">
+                            <h4>[AVISO] ${warning.category}</h4>
+                            <p>${warning.description}</p>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function displayDetails(results) {
+            const content = document.getElementById('detailsContent');
+            content.innerHTML = '<pre>' + JSON.stringify(results, null, 2) + '</pre>';
+        }
+
+        function showTab(tabName) {
+            // Remove active de todas as tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Adiciona active na tab selecionada
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+    </script>
+</body>
+</html>
+

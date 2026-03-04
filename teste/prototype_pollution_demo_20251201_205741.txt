@@ -1,0 +1,10 @@
+================================================================================
+RELATÓRIO DE PROTOTYPE POLLUTION - VIVERDEIA.AI
+================================================================================
+
+Alvo: viverdeia.ai
+Supabase URL: https://dmvpriuluozoqrrssyfk.supabase.co
+Data: 2025-12-01T20:57:19.595001
+
+Total de vulnerabilidades: 0
+

@@ -1,0 +1,10 @@
+{
+  "dirb": {
+    "type": "url",
+    "value": "https://raw.githubusercontent.com/v0re/dirb/master/wordlists/common.txt"
+  },
+  "subdomain": {
+    "type": "url",
+    "value": "https://raw.githubusercontent.com/rajesh6927/subdomain-bruteforce-wordlist/refs/heads/main/Subdomain-wordlist.txt"
+  }
+}

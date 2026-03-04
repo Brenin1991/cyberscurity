@@ -1,0 +1,6 @@
+Resultados do scan de SQL Injection em https://novasantarosa.pr.gov.br/?s=teste
+================================================================================
+
+AVISO: Use apenas em sistemas autorizados!
+
+Nenhuma vulnerabilidade detectada.
